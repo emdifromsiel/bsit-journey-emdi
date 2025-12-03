@@ -1,0 +1,51 @@
+<!--skeleton ng cashier screen-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width", initial-scale="1.0">
+    <title>Cashier POS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="/uploads/icon-192.png">
+</head>
+<body>
+<main class="container">
+    
+    <div class="pos-container">
+        
+        <div class="products-panel">
+            
+            <div id="product-list">
+                </div>
+        </div>
+        
+        <div class="cart-panel">
+            <h2>Current Order</h2>
+            <ul id="cart-list">
+                </ul>
+            
+            <hr>
+            <h3 id="total-price">Total: 0.00</h3>
+            <button id="checkout-button" class="checkout-btn">Submit Order</button>
+        </div>
+        
+    </div> <a href="/admin">Go to Admin Panel</a>
+</main>
+<script src="main.js"></script> <script>
+        // This is the code to register our Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

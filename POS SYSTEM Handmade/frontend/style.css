@@ -1,0 +1,512 @@
+/* === KABMINGAN POS: MASTER STYLESHEET === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+/* --- 1. MODERN SETUP & COLOR PALETTE --- */
+:root {
+    --color-primary: #f4f7f6;   /* 60% - Main background */
+    --color-secondary: #ffffff; /* 30% - Panel/Card backgrounds */
+    --color-accent: #007bff;   /* 10% - Buttons & Highlights */
+    --color-danger: #e74c3c;    /* For delete buttons */
+    --color-text: #333333;
+    --color-border: #e0e0e0;
+    --shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* In style.css, replace your old 'body' style */
+
+body {
+    /* 1. Poppins Font */
+    font-family: 'Poppins', sans-serif;
+
+    /* 2. Gradient 4 from your image */
+    background-color: #241705; /* Dark brown fallback */
+    background-image: linear-gradient(to top, #241705, #BC430D);
+    /* Fades from dark brown (#241705) up to rustic orange (#BC430D) */
+
+    margin: 0;
+    padding: 1rem;
+    min-height: 100vh;
+    color: #eee; /* Adjust text color for better contrast on dark background */
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    font-weight: 600;
+}
+
+/* --- 2. SHARED LAYOUT --- */
+.container {
+    max-width: 1400px; /* Widen the layout a bit */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- 3. POS (CASHIER) PAGE STYLES --- */
+.pos-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Replaces margin */
+}
+
+.products-panel {
+    flex: 2; /* 2 shares */
+    min-width: 300px;
+}
+
+.cart-panel {
+    width: 300px;
+    background-color: rgba(255, 255, 255, 0.05); /* "Frosted glass" effect */
+    border: 1px solid rgba(255, 255, 255, 0.2);  /* Light "glass" border */
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: #ffffff; /* Default text is white */
+}
+
+#product-list {
+    /* The main list is no longer a grid, just a container */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* This is the new <h2> for the category name */
+.category-header {
+    font-size: 28px;
+    font-weight: bold;
+    color: #eee;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-border);
+    margin-top: 10px;
+}
+
+/* This is the NEW grid container */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.product-card {
+    background-color: var(--color-secondary);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-image-wrapper {
+    width: 100%;
+    height: 120px; /* Slightly shorter */
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.product-image-wrapper.no-image {
+    font-size: 14px;
+    font-weight: 600;
+    color: #777;
+    padding: 10px;
+    text-align: center;
+}
+.product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 10px;
+    flex-grow: 1;
+}
+.product-name {
+    font-weight: 600;
+    font-size: 15px;
+    color:#241705;
+    margin-bottom: 4px;
+}
+.product-price {
+    font-size: 14px;
+    color: var(--color-accent);
+}
+
+.cart-panel h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #ffffff; /* Bright white title */
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 0.5rem;
+}
+
+#cart-list {
+    list-style: none;
+    padding: 0;
+    overflow-y: auto;
+    flex-grow: 1; /* Makes the list fill the space */
+    margin: 0;
+}
+
+/* This is our new <li> */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Faint border */
+    color: #f0f0f0; /* Bright, light-gray text */
+}
+
+.cart-item-name {
+    font-weight: 500;
+}
+
+/* This holds the new buttons */
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-item-quantity {
+    font-weight: bold;
+    font-size: 16px;
+    min-width: 20px; /* Gives it space */
+    text-align: center;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 600; /* Poppins semi-bold */
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff; /* Bright white total */
+}
+
+/* This styles the new + and - buttons */
+.cart-control-btn {
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: 50%; /* Makes them circles */
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 24px; /* Helps center the + / - */
+    padding: 0;
+    transition: background-color 0.2s;
+}
+.cart-control-btn:hover {
+    background-color: #e9e9e9;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+.checkout-btn:hover { background-color: #0056b3; }
+
+
+/* --- 4. ADMIN PAGE STYLES --- */
+
+.admin-main-panel .report-section,
+.admin-sidebar-panel .report-section {
+    background-color: rgba(255, 255, 255, 0.05); /* "Frosted glass" */
+    border: 1px solid rgba(255, 255, 255, 0.2);  /* Light "glass" border */
+    color: #eee; /* Bright text */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Style the titles and text inside the panels */
+.admin-main-panel h2,
+.admin-sidebar-panel h2,
+.admin-sidebar-panel h3 {
+    color: #ffffff; /* Bright white titles */
+    border-bottom-color: rgba(255, 255, 255, 0.3); /* Lighter border */
+}
+
+/* 3. Style the forms (inputs and labels) */
+.report-section label {
+    color: #ddd; /* Light gray label text */
+}
+
+.report-section input[type="text"],
+.report-section input[type="number"],
+.report-section input[type="file"],
+.report-section select {
+    background-color: rgba(0, 0, 0, 0.2); /* Dark, semi-transparent input */
+    color: #ffffff; /* White text when typing */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+/* 4. Style the product cards in the admin list */
+.admin-product-card {
+    background-color: rgba(0, 0, 0, 0.2); /* Darker, glassy card */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.admin-product-card .product-name,
+.admin-product-card .product-price {
+    color: #ffffff; /* Bright text on the card */
+}
+
+/* 5. Style the modal */
+.modal-content {
+    background-color: #241705; /* Dark brown, matching the theme */
+    color: #eee;
+    border: 1px solid #BC430D; /* Rustic orange border */
+}
+
+/* 6. Fix link color for dark background */
+a {
+    color: #ffb799; /* A light, peachy-orange for links */
+}
+
+.report-section {
+    background-color: var(--color-secondary);
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 14px;
+}
+form input, 
+form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    font-size: 16px;
+}
+form input[type="file"] { border: none; padding-left: 0; }
+form button {
+    font-weight: bold;
+    background-color: var(--color-accent);
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#report-filters button {
+    width: auto;
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    font-size: 14px;
+}
+#report-filters button:hover { background-color: #e9e9e9; }
+
+/* This styles the list for Best Sellers */
+#best-sellers-list li {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Admin Product Grid --- */
+#current-product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Same as POS */
+    gap: 15px;
+}
+.admin-product-card {
+    position: relative;
+    cursor: default;
+}
+.admin-product-card:hover {
+    transform: none;
+    box-shadow: var(--shadow);
+}
+.admin-delete-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 10;
+    background-color: var(--color-danger);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 25px;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    transition: background-color 0.2s;
+}
+.admin-delete-btn:hover {
+    background-color: #c0392b;
+}
+.admin-edit-btn {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 10;
+    background-color: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: auto;
+    height: 25px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    transition: background-color 0.2s;
+}
+.admin-edit-btn:hover {
+    background-color: #0056b3;
+}
+
+#add-category-form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+#add-category-form label {
+    flex-grow: 1;
+    margin-top: 0;
+}
+#add-category-form input {
+    margin-top: 0;
+}
+#add-category-form button {
+    width: auto;
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+#category-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+#category-list li {
+    padding: 8px 0;
+    color: #eee;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#category-list button {
+    font-size: 11px;
+    padding: 2px 6px;
+    background-color: #fff2f2;
+    color: var(--color-danger);
+    border: 1px solid #f0b6b6;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* --- 5. MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .container { padding: 10px; }
+    
+    .pos-container { 
+        flex-direction: column; /* Stack all 2-column layouts */
+    }
+    
+    /* Un-stick the sidebars on mobile */
+    .cart-panel,
+    .admin-sidebar-panel {
+        position: static;
+        height: auto;
+        margin-top: 20px;
+        overflow-y: visible;
+    }
+}
+
+/* --- 6. EDIT PRODUCT MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-content {
+    background-color: var(--color-secondary);
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 500px;
+}
+.modal-content form {
+    margin-top: 15px;
+}
+#edit-current-image-wrapper {
+    margin-top: 10px;
+}
+#edit-current-image-wrapper img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+}
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+.modal-actions button {
+    width: auto;
+    padding: 10px 20px;
+}
+.modal-btn-cancel {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+.modal-btn-cancel:hover {
+    background-color: #e9e9e9;
+}
